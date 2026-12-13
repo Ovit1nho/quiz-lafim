@@ -243,11 +243,22 @@ select:focus {
 .btn-secondary:hover { background: var(--forest); }
 
 .btn-danger {
-  background: #fff0f0;
-  color: #a63c3c;
+  background: white;
+  color: var(--muted);
+  border: 1px solid var(--border);
 }
 
-.btn-danger:hover { background: #ffe0e0; }
+.btn-danger:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+  background: var(--bg-soft);
+}
+
+.btn-danger.confirming {
+  background: #fff0f0;
+  border-color: #e18b8b;
+  color: #a63c3c;
+}
 
 .start-area {
   display: flex;
@@ -1711,13 +1722,28 @@ function finishQuiz() {
   document.getElementById("progressBar").style.width = "100%";
 }
 
+let exitArmed = false;
+let exitTimer = null;
+
 function exitQuiz() {
-  const confirmExit = confirm(
-    "Deseja sair do desafio? Seu progresso atual será perdido."
-  );
+  const btn = document.querySelector(".btn-danger");
 
-  if (!confirmExit) return;
+  if (!exitArmed) {
+    exitArmed = true;
+    btn.classList.add("confirming");
+    btn.textContent = "Sair mesmo? Clique para confirmar";
+    exitTimer = setTimeout(() => {
+      exitArmed = false;
+      btn.classList.remove("confirming");
+      btn.textContent = "← Sair do desafio";
+    }, 4000);
+    return;
+  }
 
+  clearTimeout(exitTimer);
+  exitArmed = false;
+  btn.classList.remove("confirming");
+  btn.textContent = "← Sair do desafio";
   document.getElementById("game").classList.add("hidden");
   document.getElementById("results").classList.add("hidden");
   document.getElementById("setup").classList.remove("hidden");
