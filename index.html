@@ -7,15 +7,17 @@
 
 <style>
 :root {
-  --navy: #102b46;
-  --navy2: #173c5d;
-  --teal: #36c6b2;
-  --teal-dark: #159d91;
-  --bg: #f3f7fa;
-  --white: #ffffff;
-  --text: #243447;
-  --muted: #718096;
-  --border: #e1e9ef;
+  --green: #003200;
+  --forest: #033820;
+  --teal: #1f7a68;
+  --teal-dark: #155e4f;
+  --teal-bright: #3fb89e;
+  --mint: #e8f1f0;
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --text: #212121;
+  --muted: #5b6b60;
+  --border: #e2e8f0;
   --correct: #dff6eb;
   --wrong: #fde8e8;
 }
@@ -26,108 +28,111 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
 header {
-  background: var(--navy);
+  background: #171a17;
   color: white;
   padding: 22px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
+  border-bottom: 3px solid var(--teal);
 }
 
 .logo {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
-.logo span { color: var(--teal); }
+.logo span { color: var(--teal-bright); }
 
 .header-sub {
   font-size: 12px;
-  color: #c8d8e5;
+  color: #b9c4bb;
   margin-top: 4px;
 }
 
 .header-tag {
-  border: 1px solid #41617d;
-  color: #d9e8f2;
+  border: 1px solid #4a5a4d;
+  color: #e8f1f0;
   border-radius: 30px;
   padding: 8px 14px;
   font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
 }
 
 main {
-  max-width: 1050px;
-  margin: 35px auto;
-  padding: 0 20px 50px;
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
 }
 
 .hero {
-  background: linear-gradient(125deg, var(--navy), var(--navy2));
-  border-radius: 20px;
-  padding: 38px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(255,255,255,.07) 7px, transparent 8px),
+    radial-gradient(circle at 50% 100%, rgba(255,255,255,.05) 7px, transparent 8px),
+    linear-gradient(125deg, var(--forest), var(--green));
+  background-size: 36px 24px, 36px 24px, cover;
+  border-radius: 16px;
+  padding: 42px 38px;
   color: white;
   position: relative;
   overflow: hidden;
-  margin-bottom: 28px;
-}
-
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border: 35px solid rgba(54,198,178,.12);
-  border-radius: 50%;
-  right: -55px;
-  top: -95px;
+  margin-bottom: 32px;
 }
 
 .eyebrow {
-  color: var(--teal);
+  display: inline-block;
+  background: rgba(232,241,240,.16);
+  color: var(--mint);
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
   text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 30px;
 }
 
 .hero h1 {
-  font-size: clamp(27px, 5vw, 42px);
+  font-size: clamp(30px, 5vw, 44px);
   line-height: 1.15;
   max-width: 650px;
-  margin: 13px 0;
+  margin: 18px 0 13px;
+  font-weight: 800;
 }
 
 .hero p {
-  color: #d2e0eb;
+  color: #d7e5dd;
   line-height: 1.6;
   max-width: 600px;
   margin-bottom: 0;
+  font-size: 16px;
 }
 
 .panel {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 22px;
-  box-shadow: 0 5px 20px rgba(16,43,70,.04);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 18px rgba(0,50,0,.05);
 }
 
 .section-title {
-  color: var(--navy);
-  font-size: 18px;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 800;
   margin: 0 0 7px;
 }
 
 .section-desc {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   margin: 0 0 20px;
   line-height: 1.5;
 }
@@ -158,8 +163,8 @@ main {
 
 .category.active {
   border: 2px solid var(--teal);
-  background: #eafffb;
-  color: var(--navy);
+  background: var(--mint);
+  color: var(--green);
 }
 
 .category .emoji {
@@ -183,7 +188,7 @@ main {
 
 label {
   display: block;
-  color: var(--navy);
+  color: var(--green);
   font-size: 13px;
   font-weight: bold;
   margin-bottom: 8px;
@@ -216,20 +221,26 @@ select:focus {
 
 .btn-primary {
   background: var(--teal);
-  color: var(--navy);
+  color: white;
+  border-radius: 30px;
+  padding: 15px 28px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(31,122,104,.35);
 }
 
 .btn-primary:hover {
-  background: #55d8c5;
+  background: var(--teal-dark);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: #edf2f6;
-  color: var(--navy);
+  background: var(--green);
+  color: white;
+  border-radius: 8px;
 }
 
-.btn-secondary:hover { background: #dfe9ef; }
+.btn-secondary:hover { background: var(--forest); }
 
 .btn-danger {
   background: #fff0f0;
@@ -247,7 +258,7 @@ select:focus {
 }
 
 .start-area p {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
 }
@@ -265,12 +276,13 @@ select:focus {
 
 .game-info {
   font-size: 13px;
-  color: var(--muted);
+  font-weight: bold;
+  color: var(--green);
 }
 
 .progress-track {
   height: 8px;
-  background: #e9eff3;
+  background: var(--border);
   border-radius: 20px;
   overflow: hidden;
   margin: 12px 0 25px;
@@ -286,16 +298,16 @@ select:focus {
 .question-card {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 17px;
+  border-radius: 14px;
   padding: 28px;
-  box-shadow: 0 5px 20px rgba(16,43,70,.04);
+  box-shadow: 0 4px 18px rgba(0,50,0,.05);
 }
 
 .question-category {
   display: inline-block;
   color: var(--teal-dark);
-  background: #e8faf6;
-  padding: 7px 11px;
+  background: var(--mint);
+  padding: 7px 12px;
   border-radius: 30px;
   font-size: 11px;
   font-weight: bold;
@@ -306,7 +318,7 @@ select:focus {
 .question-card h2 {
   font-size: 21px;
   line-height: 1.45;
-  color: var(--navy);
+  color: var(--green);
   margin: 18px 0 23px;
 }
 
@@ -331,13 +343,13 @@ select:focus {
 
 .option:hover:not(:disabled) {
   border-color: var(--teal);
-  background: #f5fffd;
+  background: #f2faf7;
 }
 
 .option.correct {
   background: var(--correct);
-  border-color: #45b883;
-  color: #17613e;
+  border-color: var(--teal);
+  color: #0f5132;
 }
 
 .option.wrong {
@@ -352,13 +364,13 @@ select:focus {
   margin-top: 20px;
   padding: 17px;
   border-radius: 11px;
-  background: #f2f7fa;
+  background: var(--bg-soft);
   line-height: 1.6;
   font-size: 14px;
 }
 
 .feedback strong {
-  color: var(--navy);
+  color: var(--green);
 }
 
 .feedback .reference {
@@ -384,13 +396,13 @@ select:focus {
 
 .result-score {
   font-size: 58px;
-  color: var(--teal-dark);
+  color: var(--teal);
   font-weight: 800;
   margin: 15px 0 5px;
 }
 
 .result h2 {
-  color: var(--navy);
+  color: var(--green);
   font-size: 25px;
 }
 
@@ -408,7 +420,7 @@ select:focus {
 }
 
 .stat {
-  background: #f2f7fa;
+  background: var(--bg-soft);
   padding: 15px 22px;
   border-radius: 12px;
   min-width: 110px;
@@ -417,7 +429,7 @@ select:focus {
 .stat strong {
   display: block;
   font-size: 22px;
-  color: var(--navy);
+  color: var(--green);
 }
 
 .stat span {
@@ -426,10 +438,16 @@ select:focus {
 }
 
 footer {
+  background:
+    radial-gradient(circle at 50% 0, rgba(255,255,255,.05) 7px, transparent 8px),
+    radial-gradient(circle at 50% 100%, rgba(255,255,255,.04) 7px, transparent 8px),
+    var(--green);
+  background-size: 36px 24px, 36px 24px, cover;
   text-align: center;
-  color: #8a9aa8;
-  font-size: 12px;
-  padding: 25px 15px;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 32px 15px;
 }
 
 @media (max-width: 750px) {
@@ -446,6 +464,7 @@ footer {
   .category-grid { grid-template-columns: 1fr 1fr; }
   .category { padding: 12px 6px; }
 }
+
 </style>
 </head>
 
@@ -578,7 +597,7 @@ footer {
 
 <footer>
   LAFIM • Liga Acadêmica de Fisioterapia
-  <br>Conhecimento em movimento.
+  <br>© 2026 LAFIM · Todos os direitos reservados.
 </footer>
 
 <script>
