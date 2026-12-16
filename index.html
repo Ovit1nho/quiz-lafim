@@ -129,6 +129,8 @@ main {
   padding: 0 20px 60px;
 }
 
+main section { scroll-margin-top: 88px; }
+
 .hero {
   background:
     radial-gradient(circle at 50% 0, rgba(255,255,255,.07) 7px, transparent 8px),
@@ -1844,6 +1846,14 @@ function updateAvailable() {
 
 document.getElementById("difficulty").addEventListener("change", updateAvailable);
 
+// Rola a seção para baixo do cabeçalho fixo, para o topo do cartão
+// não ficar escondido atrás dele ao trocar de pergunta ou ao ver o resultado
+function scrollBelowHeader(el) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const y = el.getBoundingClientRect().top + window.scrollY - 88;
+  window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
 function startQuiz() {
   let available = getAvailableQuestions();
 
@@ -1869,6 +1879,7 @@ function startQuiz() {
   document.getElementById("results").classList.add("hidden");
   document.getElementById("game").classList.remove("hidden");
 
+  scrollBelowHeader(document.getElementById("game"));
   showQuestion();
 }
 
@@ -1961,12 +1972,14 @@ function nextQuestion() {
     finishQuiz();
   } else {
     showQuestion();
+    scrollBelowHeader(document.getElementById("game"));
   }
 }
 
 function finishQuiz() {
   document.getElementById("game").classList.add("hidden");
   document.getElementById("results").classList.remove("hidden");
+  scrollBelowHeader(document.getElementById("results"));
 
   const total = quizQuestions.length;
   const wrong = total - score;
