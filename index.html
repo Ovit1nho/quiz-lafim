@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quiz LAFIM | Conhecimento em movimento</title>
+<link rel="icon" type="image/png" href="imagens/logo-redonda.png">
 
 <style>
 :root {
   --green: #003200;
   --forest: #033820;
+  --banner: #013824;
+  --charcoal: #171a17;
   --teal: #1f7a68;
   --teal-dark: #155e4f;
   --teal-bright: #3fb89e;
@@ -31,39 +34,93 @@ body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-header {
-  background: #171a17;
+/* Cabeçalho igual ao do site — navegação entre as páginas */
+.site-header {
+  background: var(--charcoal);
   color: white;
-  padding: 22px 6%;
+  border-bottom: 3px solid var(--teal);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  border-bottom: 3px solid var(--teal);
+  gap: 16px;
 }
 
-.logo {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  line-height: 1.2;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand .logo {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
-.logo span { color: var(--teal-bright); }
+.brand .logo span { color: var(--teal-bright); }
 
-.header-sub {
+.brand .tagline {
   font-size: 12px;
   color: #b9c4bb;
-  margin-top: 4px;
 }
 
-.header-tag {
-  border: 1px solid #4a5a4d;
-  color: #e8f1f0;
-  border-radius: 30px;
-  padding: 8px 14px;
-  font-size: 12px;
-  letter-spacing: 1px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  transition: .2s;
+}
+
+.nav-links a:hover { background: rgba(255,255,255,.1); }
+
+.nav-links a.active {
   font-weight: bold;
+  background: rgba(31,122,104,.35);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #4a5a4d;
+  color: white;
+  font-size: 20px;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
 }
 
 main {
@@ -448,18 +505,169 @@ select:focus {
   font-size: 12px;
 }
 
-footer {
+/* Rodapé igual ao da home */
+.site-footer {
   background:
     radial-gradient(circle at 50% 0, rgba(255,255,255,.05) 7px, transparent 8px),
-    radial-gradient(circle at 50% 100%, rgba(255,255,255,.04) 7px, transparent 8px),
-    var(--green);
+    radial-gradient(circle at 50% 100%, rgba(255,255,255,.03) 7px, transparent 8px),
+    var(--banner);
   background-size: 36px 24px, 36px 24px, cover;
-  text-align: center;
-  color: #ffffff;
-  font-size: 13px;
-  line-height: 1.7;
-  padding: 32px 15px;
+  color: white;
+  border-top: 4px solid var(--teal);
 }
+
+.footer-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 64px 20px 40px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.footer-logo img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.footer-brand .logo {
+  font-size: 30px;
+  color: white;
+}
+
+.footer-brand .logo span { color: var(--mint); }
+
+.footer-brand p {
+  color: #cfe0d8;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 16px 0 20px;
+  max-width: 340px;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  color: #e8f1f0;
+  transition: border-color .2s, background .2s, color .2s;
+}
+
+.footer-social:hover {
+  color: white;
+  border-color: var(--teal-bright);
+  background: rgba(255,255,255,.06);
+  padding-left: 0;
+}
+
+.footer-social svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+
+.footer-inner h3 {
+  margin: 6px 0 16px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mint);
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.footer-inner h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--teal-bright);
+}
+
+.footer-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,50,0,.08);
+  padding: 24px;
+}
+
+.footer-card h3 { color: var(--green); }
+
+.footer-inner .footer-card a { color: #1f2f27; }
+
+.footer-inner .footer-card a:hover { color: var(--teal-dark); }
+
+.footer-inner .footer-card.footer-contact span { color: var(--muted); }
+
+.footer-inner p { color: #d7e5dd; margin: 0 0 12px; }
+
+.footer-inner ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-inner li { margin-bottom: 12px; }
+
+.footer-inner a { color: #e8f1f0; }
+
+.footer-inner a:hover { color: white; padding-left: 3px; }
+
+.footer-contact address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact span {
+  color: #cfe0d8;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.copyright {
+  color: #9db8ab;
+  font-size: 13px;
+  margin: 0;
+}
+
+.back-to-top {
+  color: #cfe0d8;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.back-to-top:hover { color: white; }
 
 @media (max-width: 750px) {
   .category-grid { grid-template-columns: repeat(2, 1fr); }
@@ -467,8 +675,27 @@ footer {
   .hero { padding: 28px 23px; }
   .panel { padding: 20px; }
   .question-card { padding: 21px; }
-  header { padding: 18px 5%; }
-  .header-tag { display: none; }
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--charcoal);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 20px 16px;
+    border-bottom: 3px solid var(--teal);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a { padding: 12px 10px; }
+
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 20px 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
 @media (max-width: 380px) {
@@ -479,14 +706,28 @@ footer {
 </style>
 </head>
 
-<body>
+<body id="topo">
 
-<header>
-  <div>
-    <div class="logo">LAFIM<span>.</span></div>
-    <div class="header-sub">Liga Acadêmica de Fisioterapia</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://ovit1nho.github.io/site-lafim/">
+      <img class="brand-logo" src="imagens/logo-redonda.png" alt="Logo LAFIM">
+      <span class="brand-text">
+        <span class="logo">LAFIM<span>.</span></span>
+        <span class="tagline">Liga Acadêmica de Fisioterapia</span>
+      </span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="https://ovit1nho.github.io/site-lafim/">Início</a></li>
+        <li><a href="https://ovit1nho.github.io/quiz-lafim/" class="active">Quiz</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/temas.html">Temas</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/cronograma.html">Cronograma</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/em-breve.html">Em breve</a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="header-tag">QUIZ ACADÊMICO</div>
 </header>
 
 <main>
@@ -606,9 +847,43 @@ footer {
 
 </main>
 
-<footer>
-  LAFIM • Liga Acadêmica de Fisioterapia
-  <br>© 2026 LAFIM · Todos os direitos reservados.
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="footer-logo" href="https://ovit1nho.github.io/site-lafim/"><img src="imagens/logo-redonda.png" alt="Logotipo da LAFIM" width="52" height="52"><span class="logo">LAFIM<span>.</span></span></a>
+      <p>Liga Acadêmica de Fisioterapia Multidisciplinar da Faculdade Serra Dourada &mdash; Lorena, SP. Conhecimento que coloca voc&ecirc; em movimento.</p>
+      <a class="footer-social" href="https://www.instagram.com/lafim_sd/" target="_blank" rel="noopener" aria-label="Instagram da LAFIM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+    </div>
+    <nav class="footer-card" aria-label="Navegação do rodapé">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="https://ovit1nho.github.io/site-lafim/">Início</a></li>
+        <li><a href="https://ovit1nho.github.io/quiz-lafim/">Fazer o quiz</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/temas.html">Temas e estudos</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/cronograma.html">Cronograma LAFIM</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/em-breve.html">Loja LAFIM</a></li>
+      </ul>
+    </nav>
+    <div class="footer-card">
+      <h3>Conecte-se</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/lafim_sd/">Instagram da LAFIM</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/temas.html">Comunidade no WhatsApp</a></li>
+        <li><a href="https://serradouradalorena.com.br/">Faculdade Serra Dourada</a></li>
+      </ul>
+    </div>
+    <div class="footer-card footer-contact">
+      <h3>Contato</h3>
+      <address>
+        <a href="mailto:lafimserradourada24@gmail.com">lafimserradourada24@gmail.com</a>
+        <span>Faculdade Serra Dourada &mdash; Lorena, SP</span>
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="copyright">&copy; 2026 LAFIM &middot; Todos os direitos reservados.</p>
+    <a class="back-to-top" href="#topo">Voltar ao topo &uarr;</a>
+  </div>
 </footer>
 
 <script>
@@ -1752,6 +2027,19 @@ function exitQuiz() {
 function backToSetup() {
   document.getElementById("results").classList.add("hidden");
   document.getElementById("setup").classList.remove("hidden");
+}
+
+// Menu mobile — igual ao do site
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", navLinks.classList.contains("open") ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
 }
 
 renderCategories();
