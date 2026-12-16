@@ -129,6 +129,13 @@ main {
   padding: 0 20px 60px;
 }
 
+/* Selo "Desafio concluído" no resultado: o .eyebrow foi feito para fundo
+   escuro (herói); sobre o cartão branco ficava verde-menta quase ilegível */
+#results .eyebrow {
+  background: var(--mint);
+  color: var(--teal-dark);
+}
+
 main section { scroll-margin-top: 88px; }
 
 .hero {
@@ -1879,8 +1886,11 @@ function startQuiz() {
   document.getElementById("results").classList.add("hidden");
   document.getElementById("game").classList.remove("hidden");
 
-  scrollBelowHeader(document.getElementById("game"));
   showQuestion();
+  // Rola depois de montar a pergunta, com o layout já final: rolar antes
+  // calculava a posição com o cartão ainda vazio e a rolagem suave perdia
+  // para a mudança de altura quando as opções entravam.
+  requestAnimationFrame(() => scrollBelowHeader(document.getElementById("game")));
 }
 
 function showQuestion() {
