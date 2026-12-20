@@ -26,6 +26,9 @@
   --wrong: #fdecea;
   --wrong-border: #f5c6c0;
   --wrong-text: #7a1f1a;
+  /* Pacote 29 — um só timing para todo o menu (abrir, fechar, ativo,
+     stagger): 250 ms, na faixa de 150–250 ms das referências de motion. */
+  --menu-timing: .25s;
 }
 
 * { box-sizing: border-box; }
@@ -106,14 +109,34 @@ body {
   font-size: 15px;
   padding: 9px 13px;
   border-radius: 8px;
-  transition: .2s;
+  transition: background var(--menu-timing);
 }
 
 .nav-links a:hover { background: rgba(255,255,255,.1); }
 
+.nav-links a:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+}
+
+/* Pacote 29 — item ativo com pílula sólida (não só cor de texto). */
 .nav-links a.active {
   font-weight: bold;
-  background: rgba(31,122,104,.35);
+  background: var(--teal);
+}
+
+/* Pacote 29 — selo discreto de novidade no item do menu. */
+.nav-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--mint);
+  color: var(--green);
+  padding: 2px 6px;
+  border-radius: 20px;
+  margin-left: 6px;
+  vertical-align: middle;
 }
 
 .nav-admin { display: none; }
@@ -121,12 +144,28 @@ body {
 .menu-toggle {
   display: none;
   background: none;
-  border: 1px solid #4a5a4d;
+  border: 1px solid var(--teal);
   color: white;
   font-size: 20px;
-  border-radius: 8px;
-  padding: 6px 12px;
+  line-height: 1;
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
   cursor: pointer;
+  transition: background var(--menu-timing), border-color var(--menu-timing), transform var(--menu-timing);
+}
+
+.menu-toggle:hover { background: rgba(255,255,255,.1); }
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
 }
 
 main {
@@ -692,8 +731,11 @@ select:focus {
   .question-card { padding: 21px; }
   .menu-toggle { display: block; }
 
+  /* Pacote 29 — mesmo menu deslizante do site (Pacote 28): fica sempre
+     renderizado, mas recolhido, e a classe .open expande com transição;
+     os itens entram em sequência (stagger de 40 ms). */
   .nav-links {
-    display: none;
+    display: flex;
     position: absolute;
     top: 100%;
     left: 0;
@@ -701,11 +743,52 @@ select:focus {
     background: var(--charcoal);
     flex-direction: column;
     align-items: stretch;
-    padding: 10px 20px 16px;
+    gap: 2px;
+    padding: 0 20px;
     border-bottom: 3px solid var(--teal);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 14px 28px rgba(0,0,0,.35);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition: max-height var(--menu-timing) ease, opacity var(--menu-timing) ease, transform var(--menu-timing) ease,
+      padding var(--menu-timing) ease, visibility 0s linear var(--menu-timing);
   }
 
-  .nav-links.open { display: flex; }
+  .nav-links.open {
+    max-height: 520px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 10px 20px 16px;
+    visibility: visible;
+    transition: max-height var(--menu-timing) ease, opacity var(--menu-timing) ease, transform var(--menu-timing) ease,
+      padding var(--menu-timing) ease, visibility 0s linear 0s;
+  }
+
+  .nav-links li {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity var(--menu-timing) ease, transform var(--menu-timing) ease;
+  }
+
+  .nav-links.open li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-links.open li:nth-child(2) { transition-delay: 40ms; }
+  .nav-links.open li:nth-child(3) { transition-delay: 80ms; }
+  .nav-links.open li:nth-child(4) { transition-delay: 120ms; }
+  .nav-links.open li:nth-child(5) { transition-delay: 160ms; }
+  .nav-links.open li:nth-child(6) { transition-delay: 200ms; }
+
+  .nav-links a.active { background: var(--teal); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-links, .nav-links.open, .nav-links li { transition: none; }
+  }
 
   .nav-admin { display: block; }
   .nav-admin a { color: #d7e5dd; }
@@ -739,11 +822,10 @@ select:focus {
     <nav>
       <ul class="nav-links">
         <li><a href="https://ovit1nho.github.io/site-lafim/">Início</a></li>
-        <li><a href="https://ovit1nho.github.io/quiz-lafim/" class="active">Quiz</a></li>
+        <li><a href="https://ovit1nho.github.io/quiz-lafim/" class="active" aria-current="page">Quiz</a></li>
         <li><a href="https://ovit1nho.github.io/site-lafim/temas.html">Temas</a></li>
         <li><a href="https://ovit1nho.github.io/site-lafim/cronograma.html">Cronograma</a></li>
-        <li><a href="https://ovit1nho.github.io/site-lafim/em-breve.html">Em breve</a></li>
-        <li><a href="https://ovit1nho.github.io/site-lafim/atlas.html">Atlas</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/atlas.html">Atlas<span class="nav-badge">Novo</span></a></li>
         <li class="nav-admin"><a href="https://ovit1nho.github.io/site-lafim/admin.html">Acesso admin</a></li>
       </ul>
     </nav>
@@ -2063,16 +2145,33 @@ function backToSetup() {
   document.getElementById("setup").classList.remove("hidden");
 }
 
-// Menu mobile — igual ao do site
+// Menu mobile — igual ao do site (Pacote 28/29): desliza, ícone vira ×,
+// fecha com Escape e com clique fora do cabeçalho.
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 if (menuToggle && navLinks) {
+  const setMenu = (open) => {
+    navLinks.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuToggle.textContent = open ? "✕" : "☰";
+  };
   menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", navLinks.classList.contains("open") ? "true" : "false");
+    setMenu(!navLinks.classList.contains("open"));
   });
   navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => navLinks.classList.remove("open"));
+    link.addEventListener("click", () => setMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      navLinks.classList.contains("open") &&
+      !event.target.closest(".site-header")
+    ) {
+      setMenu(false);
+    }
   });
 }
 
