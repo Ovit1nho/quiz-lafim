@@ -97,7 +97,7 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -326,7 +326,7 @@ select:focus {
   border-radius: 30px;
   padding: 14px 28px;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: .5px;
   text-transform: uppercase;
   cursor: pointer;
@@ -334,18 +334,22 @@ select:focus {
   transition: .2s;
 }
 
+/* Pacote 30 (site) — espelho da correção de legibilidade do site:
+   15px em vez de 14px, fundo verde-escuro #003200 (14,42:1) em vez
+   do teal #155E4F, sombra mais contida. Hover vai para --forest,
+   pois a base agora já é --green. */
 .btn-primary {
-  background: var(--teal-dark);
+  background: var(--green);
   color: white;
   border-radius: 30px;
   padding: 15px 28px;
   letter-spacing: .5px;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(21,94,79,.35);
+  box-shadow: 0 3px 10px rgba(0,50,0,.30);
 }
 
 .btn-primary:hover {
-  background: var(--green);
+  background: var(--forest);
   transform: translateY(-1px);
 }
 
@@ -743,7 +747,9 @@ select:focus {
     background: var(--charcoal);
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    /* Pacote 30 — mesmo respiro do site: gap 2px -> 12px, para a
+       pílula do ativo não encostar nos vizinhos (ver style.css). */
+    gap: 12px;
     padding: 0 20px;
     border-bottom: 3px solid var(--teal);
     border-radius: 0 0 14px 14px;
@@ -793,7 +799,10 @@ select:focus {
   .nav-admin { display: block; }
   .nav-admin a { color: #d7e5dd; }
 
-  .nav-links a { padding: 12px 10px; }
+  /* Pacote 30 — link em bloco com largura do conteúdo, igual ao
+     site: o padding vertical passa a contar na altura do item e a
+     pílula continua do tamanho do texto; 12px -> 10px na vertical. */
+  .nav-links a { display: block; width: fit-content; padding: 10px 10px; }
 
   .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 20px 32px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
