@@ -21,8 +21,11 @@
   --text: #212121;
   --muted: #5b6b60;
   --border: #e2e8f0;
-  --correct: #dff6eb;
-  --wrong: #fde8e8;
+  --correct: #e8f1f0;
+  --correct-text: #155e4f;
+  --wrong: #fdecea;
+  --wrong-border: #f5c6c0;
+  --wrong-text: #7a1f1a;
 }
 
 * { box-sizing: border-box; }
@@ -32,6 +35,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
 /* Cabeçalho igual ao do site — navegação entre as páginas */
@@ -112,6 +116,8 @@ body {
   background: rgba(31,122,104,.35);
 }
 
+.nav-admin { display: none; }
+
 .menu-toggle {
   display: none;
   background: none;
@@ -125,8 +131,8 @@ body {
 
 main {
   max-width: 1150px;
-  margin: 40px auto;
-  padding: 0 20px 60px;
+  margin: 0 auto;
+  padding: 48px 20px 60px;
 }
 
 /* Selo "Desafio concluído" no resultado: o .eyebrow foi feito para fundo
@@ -167,7 +173,7 @@ main section { scroll-margin-top: 88px; }
 .hero h1 {
   font-size: clamp(30px, 5vw, 44px);
   line-height: 1.15;
-  max-width: 650px;
+  max-width: 700px;
   margin: 18px 0 13px;
   font-weight: 800;
 }
@@ -175,7 +181,7 @@ main section { scroll-margin-top: 88px; }
 .hero p {
   color: #d7e5dd;
   line-height: 1.6;
-  max-width: 600px;
+  max-width: 620px;
   margin-bottom: 0;
   font-size: 16px;
 }
@@ -189,11 +195,11 @@ main section { scroll-margin-top: 88px; }
   box-shadow: 0 4px 18px rgba(0,50,0,.05);
 }
 
-.section-title {
+.panel h2 {
   color: var(--green);
   font-size: 20px;
   font-weight: 800;
-  margin: 0 0 7px;
+  margin: 0 0 8px;
 }
 
 .section-desc {
@@ -276,12 +282,16 @@ select:focus {
 }
 
 .btn {
+  display: inline-block;
   border: none;
-  border-radius: 10px;
-  padding: 14px 22px;
+  border-radius: 30px;
+  padding: 14px 28px;
   font-weight: bold;
   font-size: 14px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
   cursor: pointer;
+  text-decoration: none;
   transition: .2s;
 }
 
@@ -300,30 +310,25 @@ select:focus {
   transform: translateY(-1px);
 }
 
-.btn-secondary {
-  background: var(--green);
-  color: white;
-  border-radius: 8px;
-}
-
-.btn-secondary:hover { background: var(--forest); }
 
 .btn-danger {
   background: white;
-  color: var(--muted);
-  border: 1px solid var(--border);
+  color: #7a1f1a;
+  border: 2px solid #7a1f1a;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .btn-danger:hover {
-  border-color: var(--teal);
-  color: var(--teal-dark);
-  background: var(--bg-soft);
+  border-color: #7a1f1a;
+  color: #7a1f1a;
+  background: #fdecea;
 }
 
 .btn-danger.confirming {
-  background: #fff0f0;
-  border-color: #e18b8b;
-  color: #a63c3c;
+  background: #7a1f1a;
+  border-color: #7a1f1a;
+  color: #fff;
 }
 
 .start-area {
@@ -420,28 +425,29 @@ select:focus {
 
 .option:hover:not(:disabled) {
   border-color: var(--teal);
-  background: #f2faf7;
+  background: var(--mint);
 }
 
 .option.correct {
   background: var(--correct);
   border-color: var(--teal);
-  color: #0f5132;
+  color: var(--correct-text);
 }
 
 .option.wrong {
   background: var(--wrong);
-  border-color: #e18b8b;
-  color: #963d3d;
+  border-color: var(--wrong-border);
+  color: var(--wrong-text);
 }
 
 .option:disabled { cursor: default; }
 
 .feedback {
   margin-top: 20px;
-  padding: 17px;
-  border-radius: 11px;
-  background: var(--bg-soft);
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--mint);
+  border-left: 4px solid var(--teal);
   line-height: 1.6;
   font-size: 14px;
 }
@@ -701,6 +707,9 @@ select:focus {
 
   .nav-links.open { display: flex; }
 
+  .nav-admin { display: block; }
+  .nav-admin a { color: #d7e5dd; }
+
   .nav-links a { padding: 12px 10px; }
 
   .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 20px 32px; }
@@ -734,6 +743,8 @@ select:focus {
         <li><a href="https://ovit1nho.github.io/site-lafim/temas.html">Temas</a></li>
         <li><a href="https://ovit1nho.github.io/site-lafim/cronograma.html">Cronograma</a></li>
         <li><a href="https://ovit1nho.github.io/site-lafim/em-breve.html">Em breve</a></li>
+        <li><a href="https://ovit1nho.github.io/site-lafim/atlas.html">Atlas</a></li>
+        <li class="nav-admin"><a href="https://ovit1nho.github.io/site-lafim/admin.html">Acesso admin</a></li>
       </ul>
     </nav>
   </div>
@@ -750,13 +761,13 @@ select:focus {
 <section id="setup">
 
   <div class="panel">
-    <h2 class="section-title">Escolha suas áreas</h2>
+    <h2>Escolha suas áreas</h2>
     <p class="section-desc">Selecione uma categoria ou explore todas elas.</p>
     <div class="category-grid" id="categoryGrid"></div>
   </div>
 
   <div class="panel">
-    <h2 class="section-title">Personalize seu desafio</h2>
+    <h2>Personalize seu desafio</h2>
     <p class="section-desc">Defina a dificuldade, a quantidade de perguntas e a ordem de apresentação.</p>
 
     <div class="filters">
@@ -795,7 +806,7 @@ select:focus {
 
   <div class="panel start-area">
     <div>
-      <h2 class="section-title">Tudo pronto?</h2>
+      <h2>Tudo pronto?</h2>
       <p id="availableText">60 perguntas disponíveis.</p>
     </div>
     <button class="btn btn-primary" onclick="startQuiz()">Começar desafio →</button>
